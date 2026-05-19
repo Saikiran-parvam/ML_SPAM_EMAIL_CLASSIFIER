@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Email Classifier</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        Spam Email Classifier
+    </div>
+
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-left">
+        <h1>
+            Detect <span>Spam</span> Emails
+            with Machine Learning
+        </h1>
+
+        <p>
+            This application uses Machine Learning to classify emails
+            as Spam or Not Spam (Ham).
+        </p>
+
+        <button onclick="scrollToClassifier()">
+            Try It Now
+        </button>
+    </div>
+
+    <div class="hero-right">
+        <img src="https://cdn-icons-png.flaticon.com/512/2092/2092663.png">
+    </div>
+
+</section>
+
+<section id="classifier" class="classifier-box">
+
+    <div id="input-screen">
+
+        <h2>Classify Your Email</h2>
+
+        <textarea
+            id="emailText"
+            placeholder="Enter email content here..."></textarea>
+
+        <button onclick="classifyEmail()">
+            Classify Email
+        </button>
+
+    </div>
+
+    <div id="output-screen" class="hidden">
+
+        <h2>Results</h2>
+
+        <div id="resultCard">
+
+            <h1 id="prediction"></h1>
+
+            <h3>Confidence Score</h3>
+
+            <h2 id="confidence"></h2>
+
+        </div>
+
+        <div class="email-box">
+            <h3>Email Content Analyzed</h3>
+
+            <div id="emailOutput"></div>
+        </div>
+
+        <button onclick="resetScreen()" class="reset-btn">
+            Try Another Email
+        </button>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
